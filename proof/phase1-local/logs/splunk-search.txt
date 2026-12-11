@@ -1,0 +1,11 @@
+== failed_logins saved search ==
+host,"failed_logins"
+"172.19.0.3:8088",54
+"jump-sim",139
+seed,1
+
+== cluster logs (source=fluent-bit) ==
+"_time",host,source,log
+"2026-12-11 14:11:21.486 UTC","172.19.0.3:8088","fluent-bit","10.244.0.1 - - [11/Dec/2026:14:11:21 +0000] ""GET / HTTP/1.1"" 200 615 ""-"" ""kube-probe/1.37"" ""-"""
+"2026-12-11 14:11:12.742 UTC","172.19.0.3:8088","fluent-bit","Failed password for invalid user admin from 203.0.113.9 port 4222 ssh2"
+"2026-12-11 14:11:11.483 UTC","172.19.0.3:8088","fluent-bit","10.244.0.1 - - [11/Dec/2026:14:11:11 +0000] ""GET / HTTP/1.1"" 200 615 ""-"" ""kube-probe/1.37"" ""-"""

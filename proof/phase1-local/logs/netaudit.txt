@@ -1,0 +1,11 @@
+$ netaudit.py --plan tests/fixtures/plan-good.json
+netaudit: 0 violation(s)
+
+$ netaudit.py --plan tests/fixtures/plan-bad-rule.json
+VIOLATION open-ssh: nsg-hub/bad-ssh: SSH (22) allowed from the internet
+netaudit: 1 violation(s)
+
+$ netaudit.py --plan tests/fixtures/plan-no-peering.json
+VIOLATION missing-peering: vnet-spoke: VNet has no peering
+netaudit: 1 violation(s)
+

@@ -1,0 +1,7 @@
+==> Linting charts/sample-web
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting gitops/apps
+[INFO] Chart.yaml: icon is recommended
+
+2 chart(s) linted, 0 chart(s) failed

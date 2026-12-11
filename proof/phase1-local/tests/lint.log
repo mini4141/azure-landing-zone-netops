@@ -1,0 +1,19 @@
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+==> Linting charts/sample-web
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting gitops/apps
+[INFO] Chart.yaml: icon is recommended
+
+2 chart(s) linted, 0 chart(s) failed
+[WARNING]: Ansible is being run in a world writable directory (/work), ignoring
+it as an ansible.cfg source. For more information see
+https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-
+world-writable-dir
+[WARNING]: Ansible is being run in a world writable directory (/work), ignoring
+it as an ansible.cfg source. For more information see
+https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-
+world-writable-dir
+
+Passed: 0 failure(s), 0 warning(s) on 4 files. Profile 'production' was required, and it passed.

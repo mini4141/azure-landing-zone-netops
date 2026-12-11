@@ -1,0 +1,54 @@
+== static ==
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+==> Linting charts/sample-web
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting gitops/apps
+[INFO] Chart.yaml: icon is recommended
+
+2 chart(s) linted, 0 chart(s) failed
+[WARNING]: Ansible is being run in a world writable directory (/work), ignoring
+it as an ansible.cfg source. For more information see
+https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-
+world-writable-dir
+[WARNING]: Ansible is being run in a world writable directory (/work), ignoring
+it as an ansible.cfg source. For more information see
+https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-
+world-writable-dir
+
+Passed: 0 failure(s), 0 warning(s) on 4 files. Profile 'production' was required, and it passed.
+== pytest ==
+....                                                                     [100%]
+- generated xml file: C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-3\repos\4-azure-landing-zone-netops\proof\phase1-local\tests\pytest-junit.xml -
+4 passed in 0.25s
+== BGP ==
+% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.
+Configuration file[/etc/frr/frr.conf] processing failure: 11
+
+IPv4 Unicast Summary:
+BGP router identifier 172.30.0.3, local AS number 65002 VRF default vrf-id 0
+BGP table version 1
+RIB entries 1, using 128 bytes of memory
+Peers 1, using 17 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+172.30.0.2      4      65001        29        30        1    0    0 00:25:25            1        1 N/A
+
+Total number of neighbors 1
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+B>* 10.1.1.0/24 [20/0] via 172.30.0.2, eth0, weight 1, 00:25:24
+PASS: router B learned 10.1.1.0/24 from router A
+== splunk ==
+host,"failed_logins"
+"172.19.0.3:8088",61
+"jump-sim",146
+seed,1
+PASS: saved search failed_logins returned events
+ALL GREEN

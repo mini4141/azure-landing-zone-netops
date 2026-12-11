@@ -1,0 +1,24 @@
+NAME         SYNC STATUS   HEALTH STATUS
+fluent-bit   Synced        Healthy
+root         Synced        Healthy
+sample-web   Synced        Healthy
+NAMESPACE            NAME                                               READY   STATUS    RESTARTS      AGE
+apps                 sample-web-auth-sim-fb7ffcd68-kmb8h                1/1     Running   0             9m26s
+apps                 sample-web-web-64c4d64b9f-krjkb                    1/1     Running   0             9m26s
+argocd               argocd-application-controller-0                    1/1     Running   0             11m
+argocd               argocd-applicationset-controller-786b886c7-bvk2t   1/1     Running   0             11m
+argocd               argocd-dex-server-7955884fc4-dtlbx                 1/1     Running   0             11m
+argocd               argocd-notifications-controller-b4f8f7dc4-s6nzw    1/1     Running   0             11m
+argocd               argocd-redis-6984599dcf-gp7xz                      1/1     Running   0             11m
+argocd               argocd-repo-server-6bdb49b79d-khrpw                1/1     Running   0             11m
+argocd               argocd-server-56ffd68f-cmtkn                       1/1     Running   0             11m
+kube-system          coredns-559f6c778d-6jpd7                           1/1     Running   0             11m
+kube-system          coredns-559f6c778d-b8svs                           1/1     Running   0             11m
+kube-system          etcd-lznetops-control-plane                        1/1     Running   0             11m
+kube-system          kindnet-pwsf4                                      1/1     Running   0             11m
+kube-system          kube-apiserver-lznetops-control-plane              1/1     Running   0             11m
+kube-system          kube-controller-manager-lznetops-control-plane     0/1     Running   1 (54s ago)   11m
+kube-system          kube-proxy-68hcj                                   1/1     Running   0             11m
+kube-system          kube-scheduler-lznetops-control-plane              0/1     Running   1 (48s ago)   11m
+local-path-storage   local-path-provisioner-75f7fc7dc5-z6hpg            1/1     Running   0             11m
+logging              fluent-bit-5kdp7                                   1/1     Running   0             9m27s

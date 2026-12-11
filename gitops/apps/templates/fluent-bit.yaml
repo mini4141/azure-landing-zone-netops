@@ -22,6 +22,7 @@ spec:
                 multiline.parser docker, cri
                 Tag kube.*
                 Mem_Buf_Limit 5MB
+                Refresh_Interval 10
           filters: ""
           outputs: |
             [OUTPUT]

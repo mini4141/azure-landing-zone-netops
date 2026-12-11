@@ -1,0 +1,22 @@
+% Can't open configuration file /etc/frr/vtysh.conf due to 'No such file or directory'.
+Configuration file[/etc/frr/frr.conf] processing failure: 11
+
+IPv4 Unicast Summary:
+BGP router identifier 172.30.0.3, local AS number 65002 VRF default vrf-id 0
+BGP table version 1
+RIB entries 1, using 128 bytes of memory
+Peers 1, using 17 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+172.30.0.2      4      65001        28        29        1    0    0 00:24:20            1        1 N/A
+
+Total number of neighbors 1
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+B>* 10.1.1.0/24 [20/0] via 172.30.0.2, eth0, weight 1, 00:24:19
+PASS: router B learned 10.1.1.0/24 from router A
