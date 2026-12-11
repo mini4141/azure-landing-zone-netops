@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - uses: terraform-linters/setup-tflint@v4
+      - uses: azure/setup-helm@v4
+      - name: Terraform fmt, validate, tflint
+        working-directory: infra
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false
+          terraform validate
+          tflint --init
+          tflint
+      - name: Helm lint
+        run: helm lint charts/sample-web gitops/apps
+      - name: Ansible lint
+        working-directory: ansible
+        run: |
+          pip install "ansible-core<2.18" ansible-lint==24.12.2
+          ansible-lint -c .ansible-lint site.yml
+      - name: Unit tests (netaudit)
+        run: |
+          pip install -r requirements-dev.txt
+          pytest -q tests

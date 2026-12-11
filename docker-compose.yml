@@ -1,0 +1,59 @@
+name: lznetops
+
+services:
+  splunk:
+    image: splunk/splunk:9.3.2
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:-ChangeMe-Local1!}
+    ports:
+      - "8000:8000"
+      - "8088:8088"
+      - "8089:8089"
+      - "9997:9997"
+    volumes:
+      - ./.local/splunk-app:/opt/splunk/etc/apps/lz_platform
+    networks: [lab]
+
+  frr-a:
+    image: quay.io/frrouting/frr:10.2.1
+    cap_add: [NET_ADMIN, SYS_ADMIN]
+    volumes:
+      - ./lab/frr/a/frr.conf:/etc/frr/frr.conf
+      - ./lab/frr/a/daemons:/etc/frr/daemons
+    networks:
+      lab:
+        ipv4_address: 172.30.0.2
+
+  frr-b:
+    image: quay.io/frrouting/frr:10.2.1
+    cap_add: [NET_ADMIN, SYS_ADMIN]
+    volumes:
+      - ./lab/frr/b/frr.conf:/etc/frr/frr.conf
+      - ./lab/frr/b/daemons:/etc/frr/daemons
+    networks:
+      lab:
+        ipv4_address: 172.30.0.3
+
+  loggen:
+    image: python:3.12-alpine
+    command: ["python", "/app/loggen.py"]
+    environment:
+      HEC_TOKEN: ${SPLUNK_HEC_TOKEN:-00000000-0000-0000-0000-000000000001}
+    volumes:
+      - ./tools/loggen.py:/app/loggen.py:ro
+    depends_on: [splunk]
+    restart: unless-stopped
+    networks: [lab]
+
+  target:
+    image: ubuntu:24.04
+    command: ["sleep", "infinity"]
+    networks: [lab]
+
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          ip_range: 172.30.0.128/25

@@ -1,0 +1,5 @@
+- name: Harden the jump host and install the Splunk forwarder
+  hosts: jump
+  become: true
+  roles:
+    - hardening

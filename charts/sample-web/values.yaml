@@ -1,0 +1,10 @@
+replicaCount: 1
+web:
+  image: nginx:1.27-alpine
+authSim:
+  image: busybox:1.37
+  intervalSeconds: 10
+resources:
+  requests:
+    cpu: 20m
+    memory: 32Mi

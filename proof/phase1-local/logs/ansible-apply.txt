@@ -1,0 +1,107 @@
+debconf: delaying package configuration, since apt-utils is not installed
+== CHECK MODE ==
+
+PLAY [Harden the jump host and install the Splunk forwarder] *******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [hardening : Create the ops user without a password] **********************
+changed: [localhost]
+
+TASK [hardening : Ensure sshd drop-in directory exists] ************************
+ok: [localhost]
+
+TASK [hardening : Write the sshd hardening drop-in] ****************************
+changed: [localhost]
+
+TASK [hardening : Install auditd and curl] *************************************
+changed: [localhost]
+
+TASK [hardening : Write audit rules] *******************************************
+changed: [localhost]
+
+TASK [hardening : Download the Splunk universal forwarder] *********************
+skipping: [localhost]
+
+TASK [hardening : Unpack the forwarder] ****************************************
+skipping: [localhost]
+
+TASK [hardening : Configure the forwarder output and input] ********************
+skipping: [localhost] => (item=outputs.conf) 
+skipping: [localhost] => (item=inputs.conf) 
+skipping: [localhost]
+
+TASK [hardening : Remove the forwarder archive] ********************************
+skipping: [localhost]
+
+RUNNING HANDLER [hardening : Restart sshd] *************************************
+skipping: [localhost]
+
+RUNNING HANDLER [hardening : Restart auditd] ***********************************
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=4    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+
+== APPLY ==
+
+PLAY [Harden the jump host and install the Splunk forwarder] *******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [hardening : Create the ops user without a password] **********************
+changed: [localhost]
+
+TASK [hardening : Ensure sshd drop-in directory exists] ************************
+ok: [localhost]
+
+TASK [hardening : Write the sshd hardening drop-in] ****************************
+changed: [localhost]
+
+TASK [hardening : Install auditd and curl] *************************************
+changed: [localhost]
+
+TASK [hardening : Write audit rules] *******************************************
+changed: [localhost]
+
+TASK [hardening : Download the Splunk universal forwarder] *********************
+changed: [localhost]
+
+TASK [hardening : Unpack the forwarder] ****************************************
+changed: [localhost]
+
+TASK [hardening : Configure the forwarder output and input] ********************
+changed: [localhost] => (item=outputs.conf)
+changed: [localhost] => (item=inputs.conf)
+
+TASK [hardening : Remove the forwarder archive] ********************************
+changed: [localhost]
+
+RUNNING HANDLER [hardening : Restart sshd] *************************************
+skipping: [localhost]
+
+RUNNING HANDLER [hardening : Restart auditd] ***********************************
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=10   changed=8    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+== RESULT ==
+uid=1001(opsadmin) gid=1001(opsadmin) groups=1001(opsadmin),27(sudo)
+# Managed by Ansible
+PermitRootLogin no
+PasswordAuthentication no
+X11Forwarding no
+MaxAuthTries 3
+# Managed by Ansible
+-w /etc/passwd -p wa -k identity
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd
+-w /var/log/auth.log -p r -k authlog
+/opt/splunkforwarder/bin/splunk
+[tcpout]
+defaultGroup = lz
+
+[tcpout:lz]
+server = splunk:9997

@@ -1,0 +1,4 @@
+# Managed by Ansible
+-w /etc/passwd -p wa -k identity
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd
+-w /var/log/auth.log -p r -k authlog

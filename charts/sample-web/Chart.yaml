@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sample-web
+description: Sample web app plus a failed-login simulator whose stdout is shipped to Splunk
+type: application
+version: 0.1.0
+appVersion: "1.27"

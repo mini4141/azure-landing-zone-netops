@@ -1,0 +1,6 @@
+hardening_ops_user: opsadmin
+hardening_splunk_forwarder_version: "9.3.2"
+hardening_splunk_forwarder_build: d8bb32809498
+hardening_splunk_forwarder_home: /opt/splunkforwarder
+hardening_splunk_receiver: "127.0.0.1:9997"
+hardening_splunk_index: platform

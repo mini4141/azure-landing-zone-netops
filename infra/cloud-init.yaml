@@ -1,0 +1,9 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - ansible-core
+  - python3-apt
+  - auditd
+runcmd:
+  - systemctl enable --now docker

@@ -1,0 +1,4 @@
+repoURL: https://github.com/mini4141/azure-landing-zone-netops.git
+revision: main
+hecHost: splunk
+hecPort: 8088

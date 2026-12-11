@@ -1,0 +1,63 @@
+- name: Create the ops user without a password
+  ansible.builtin.user:
+    name: "{{ hardening_ops_user }}"
+    shell: /bin/bash
+    password: "!"
+    groups: "{{ 'sudo' if ansible_os_family == 'Debian' else omit }}"
+    append: true
+
+- name: Ensure sshd drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d
+    state: directory
+    mode: "0755"
+
+- name: Write the sshd hardening drop-in
+  ansible.builtin.template:
+    src: sshd-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-hardening.conf
+    mode: "0644"
+  notify: Restart sshd
+
+- name: Install auditd and curl
+  ansible.builtin.apt:
+    name: [auditd, curl, ca-certificates]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Write audit rules
+  ansible.builtin.template:
+    src: audit.rules.j2
+    dest: /etc/audit/rules.d/lz.rules
+    mode: "0640"
+  notify: Restart auditd
+
+- name: Download the Splunk universal forwarder
+  ansible.builtin.get_url:
+    url: "https://download.splunk.com/products/universalforwarder/releases/{{ hardening_splunk_forwarder_version }}/linux/splunkforwarder-{{ hardening_splunk_forwarder_version }}-{{ hardening_splunk_forwarder_build }}-Linux-x86_64.tgz"
+    dest: "/tmp/splunkforwarder.tgz"
+    mode: "0644"
+  when: not ansible_check_mode
+
+- name: Unpack the forwarder
+  ansible.builtin.unarchive:
+    src: /tmp/splunkforwarder.tgz
+    dest: /opt
+    remote_src: true
+    creates: "{{ hardening_splunk_forwarder_home }}/bin/splunk"
+  when: not ansible_check_mode
+
+- name: Configure the forwarder output and input
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ hardening_splunk_forwarder_home }}/etc/system/local/{{ item }}"
+    mode: "0644"
+  loop: [outputs.conf, inputs.conf]
+  when: not ansible_check_mode
+
+- name: Remove the forwarder archive
+  ansible.builtin.file:
+    path: /tmp/splunkforwarder.tgz
+    state: absent
+  when: not ansible_check_mode

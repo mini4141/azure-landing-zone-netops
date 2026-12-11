@@ -1,0 +1,4 @@
+apiVersion: v2
+name: lz-apps
+description: ArgoCD app of apps for the landing zone
+version: 0.1.0

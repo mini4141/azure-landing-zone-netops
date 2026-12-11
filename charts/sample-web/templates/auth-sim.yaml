@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-auth-sim
+  labels:
+    app: auth-sim
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-sim
+  template:
+    metadata:
+      labels:
+        app: auth-sim
+    spec:
+      containers:
+        - name: sim
+          image: {{ .Values.authSim.image }}
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                echo "Failed password for invalid user admin from 203.0.113.9 port 4222 ssh2"
+                sleep {{ .Values.authSim.intervalSeconds }}
+              done
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

@@ -1,0 +1,11 @@
+- name: Restart sshd
+  ansible.builtin.service:
+    name: ssh
+    state: restarted
+  when: ansible_service_mgr == 'systemd'
+
+- name: Restart auditd
+  ansible.builtin.service:
+    name: auditd
+    state: restarted
+  when: ansible_service_mgr == 'systemd'
