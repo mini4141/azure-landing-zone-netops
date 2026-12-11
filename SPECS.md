@@ -65,7 +65,7 @@ scripts/  docs/  tests/  proof/
 ## 5. Features (end-to-end)
 
 ### F1: Landing zone
-- Terraform modules for hub VNet, spoke VNet, peering, NSGs, AKS, ACR, Key Vault, Event Hubs.
+- Terraform modules for hub VNet, spoke VNet, peering, NSGs, AKS, ACR, Key Vault.
 - Dev and prod tfvars.
 - **Accept:** `terraform validate` passes and apply creates the dev stack.
 
