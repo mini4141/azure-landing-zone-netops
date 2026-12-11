@@ -1,0 +1,4 @@
+== netaudit on the Terraform plan (before apply) ==
+netaudit: 0 violation(s)
+== netaudit on the live NSG rules ==
+netaudit: 0 violation(s)

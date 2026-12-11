@@ -6,7 +6,7 @@ One line each: date, decision, reason.
 - 2026-12-11 Ansible runs in containers (target container locally, `ansible-core` from cloud-init on the VM) with `connection: local`: ansible does not run natively on Windows. The same playbook serves both.
 - 2026-12-11 Splunk forwarder is the real Universal Forwarder 9.3.2 tarball from download.splunk.com, installed by the role; it points at the Splunk container on the same host (local) or on the jump VM.
 - 2026-12-11 Hub and spoke has no firewall or gateway: they cost far more than the rest of the stack; NSGs plus peering show the pattern.
-- 2026-12-11 Jump VM size `Standard_D2ds_v4` instead of B1s: Splunk Enterprise needs about 4 GB RAM and a B1s (1 GB) cannot run it; the same SKU family was accepted by this subscription in week 3 project 1.
+- 2026-12-11 Jump VM size `Standard_FX2ms_v2` instead of B1s: Splunk Enterprise needs several GB RAM, and this subscription only offers FX-series VMs in southeastasia (D2ds_v4 returned SkuNotAvailable at apply).
 - 2026-12-11 AKS node `Standard_FX2ms_v2` instead of B2s: this subscription only allowed FX-series nodes for AKS in southeastasia (learned in project 1).
 - 2026-12-11 Log Analytics retention is 30 days (the provider minimum for PerGB2018), not 1 day; the workspace is destroyed with the group.
 - 2026-12-11 Fluent Bit chart pinned to 0.59.0 and output uses the built-in `splunk` plugin (HEC over HTTP).

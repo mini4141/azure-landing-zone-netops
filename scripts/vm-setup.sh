@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # Runs ON the jump VM through `az vm run-command` (no SSH). Positional args: KEY_VAULT SPLUNK_PASSWORD.
 # deploy.sh prepends SPLUNK_TGZ_B64 and ANSIBLE_TGZ_B64 variables.
 set -euo pipefail

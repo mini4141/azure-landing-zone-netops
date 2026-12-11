@@ -1,0 +1,4 @@
+NAME         SYNC STATUS   HEALTH STATUS
+fluent-bit   Synced        Healthy
+root         Synced        Healthy
+sample-web   Synced        Healthy

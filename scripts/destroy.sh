@@ -7,7 +7,7 @@ RG=rg-azure-landing-zone-netops
 SUB="$(az account show --query id -o tsv)"
 export TF_VAR_subscription_id="$SUB" ARM_SUBSCRIPTION_ID="$SUB"
 export TF_VAR_admin_ssh_public_key="$(cat .local/jump_key.pub 2>/dev/null || echo none)"
-export KUBECONFIG="$PWD/.local/kubeconfig"
+export KUBECONFIG="$(cygpath -m "$PWD")/.local/kubeconfig"
 
 if [ "$(az group exists --subscription "$SUB" -n "$RG")" = true ]; then
   AKS="$(az aks list --subscription "$SUB" -g "$RG" --query '[0].name' -o tsv 2>/dev/null || true)"

@@ -1,0 +1,17 @@
+Name                                                   Location
+-----------------------------------------------------  -------------
+acrlznetops4csbp                                       southeastasia
+nsg-hub-dev                                            southeastasia
+nsg-spoke-dev                                          southeastasia
+lz.internal                                            global
+vnet-spoke-dev                                         southeastasia
+vnet-hub-dev                                           southeastasia
+kv-lznetops-4csbp                                      southeastasia
+log-azure-landing-zone-netops-dev                      southeastasia
+nic-jump-dev                                           southeastasia
+lz.internal/link-spoke                                 global
+lz.internal/link-hub                                   global
+vm-jump-dev                                            southeastasia
+aks-azure-landing-zone-netops-dev                      southeastasia
+ContainerInsights(log-azure-landing-zone-netops-dev)   southeastasia
+vm-jump-dev_OsDisk_1_6b4505de03154175b2ceb1bb56c5b9c8  southeastasia

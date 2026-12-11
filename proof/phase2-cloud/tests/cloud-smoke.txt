@@ -1,0 +1,23 @@
+cloud run: deploy window 2026-12-11 14:26Z to 14:46Z
+PLAY RECAP *********************************************************************
+localhost                  : ok=8    changed=5    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+PLAY RECAP *********************************************************************
+localhost                  : ok=12   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+Enable succeeded: 
+[stdout]
+== saved search failed_logins ==
+host,"failed_logins"
+"10.10.1.10:8088",17
+"jump-vm",1
+== events by source (AKS logs arrive as source=fluent-bit) ==
+source,host,count
+"fluent-bit","10.10.1.10:8088",33
+"http:lz-hec","jump-vm",1
+== sample cluster events ==
+"_time",source,log
+"2026-12-11 14:45:46.635 UTC","fluent-bit","Failed password for invalid user admin from 203.0.113.9 port 4222 ssh2"
+"2026-12-11 14:45:39.179 UTC","fluent-bit","10.20.1.4 - - [11/Dec/2026:14:45:39 +0000] ""GET / HTTP/1.1"" 200 615 ""-"" ""kube-probe/1.36"" ""-"""
+"2026-12-11 14:45:36.634 UTC","fluent-bit","Failed password for invalid user admin from 203.0.113.9 port 4222 ssh2"
+
+[stderr]
+

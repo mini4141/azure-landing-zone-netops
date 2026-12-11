@@ -25,13 +25,13 @@ AKS="$(out aks_name)"; KV="$(out key_vault_name)"; VM="$(out jump_vm_name)"; IP=
 echo "== 2. jump VM: Splunk, Ansible hardening (az vm run-command, no SSH) =="
 S_B64="$(tar -cz -C splunk/lz_platform . | base64 -w0)"
 A_B64="$(tar -cz -C ansible . | base64 -w0)"
-{ printf 'SPLUNK_TGZ_B64=%s\nANSIBLE_TGZ_B64=%s\n' "$S_B64" "$A_B64"; cat scripts/vm-setup.sh; } > .local/vm-run.sh
+{ echo '[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"'; printf 'export SPLUNK_TGZ_B64=%s\nexport ANSIBLE_TGZ_B64=%s\n' "$S_B64" "$A_B64"; cat scripts/vm-setup.sh; } > .local/vm-run.sh
 az vm run-command invoke --subscription "$SUB" -g "$RG" -n "$VM" --command-id RunShellScript \
   --scripts @.local/vm-run.sh --parameters "$KV" "$SPLUNK_PW" --query 'value[0].message' -o tsv \
   | redact | tee "$P/logs/ansible-apply.txt"
 
 echo "== 3. AKS: ArgoCD, app of apps =="
-export KUBECONFIG="$PWD/.local/kubeconfig"
+export KUBECONFIG="$(cygpath -m "$PWD")/.local/kubeconfig"
 az aks get-credentials --subscription "$SUB" -g "$RG" -n "$AKS" --file "$KUBECONFIG" --overwrite-existing >/dev/null
 HEC="$(az keyvault secret show --subscription "$SUB" --vault-name "$KV" --name splunk-hec-token --query value -o tsv)"
 bash scripts/gitops-bootstrap.sh "$IP" "$HEC" 2>&1 | tail -15 | tee "$P/logs/argocd-sync.txt"

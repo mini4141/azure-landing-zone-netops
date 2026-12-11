@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # Runs ON the jump VM: saved search plus where the events came from. Positional arg: SPLUNK_PASSWORD.
 set -euo pipefail
 PW="$1"

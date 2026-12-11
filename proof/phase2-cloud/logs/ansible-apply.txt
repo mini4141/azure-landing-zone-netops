@@ -1,0 +1,147 @@
+Enable succeeded: 
+[stdout]
+== read the HEC token from Key Vault with the VM managed identity ==
+secret read OK (length 32)
+== start Splunk ==
+splunk health: healthy
+== ansible check mode ==
+
+PLAY [Harden the jump host and install the Splunk forwarder] *******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [hardening : Create the ops user without a password] **********************
+changed: [localhost]
+
+TASK [hardening : Ensure sshd drop-in directory exists] ************************
+ok: [localhost]
+
+TASK [hardening : Write the sshd hardening drop-in] ****************************
+changed: [localhost]
+
+TASK [hardening : Install auditd and curl] *************************************
+ok: [localhost]
+
+TASK [hardening : Write audit rules] *******************************************
+changed: [localhost]
+
+TASK [hardening : Download the Splunk universal forwarder] *********************
+skipping: [localhost]
+
+TASK [hardening : Unpack the forwarder] ****************************************
+skipping: [localhost]
+
+TASK [hardening : Configure the forwarder output and input] ********************
+skipping: [localhost] => (item=outputs.conf) 
+skipping: [localhost] => (item=inputs.conf) 
+skipping: [localhost]
+
+TASK [hardening : Remove the forwarder archive] ********************************
+skipping: [localhost]
+
+RUNNING HANDLER [hardening : Restart sshd] *************************************
+changed: [localhost]
+
+RUNNING HANDLER [hardening : Restart auditd] ***********************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=8    changed=5    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+
+== ansible apply ==
+
+PLAY [Harden the jump host and install the Splunk forwarder] *******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [hardening : Create the ops user without a password] **********************
+changed: [localhost]
+
+TASK [hardening : Ensure sshd drop-in directory exists] ************************
+ok: [localhost]
+
+TASK [hardening : Write the sshd hardening drop-in] ****************************
+changed: [localhost]
+
+TASK [hardening : Install auditd and curl] *************************************
+ok: [localhost]
+
+TASK [hardening : Write audit rules] *******************************************
+changed: [localhost]
+
+TASK [hardening : Download the Splunk universal forwarder] *********************
+changed: [localhost]
+
+TASK [hardening : Unpack the forwarder] ****************************************
+changed: [localhost]
+
+TASK [hardening : Configure the forwarder output and input] ********************
+changed: [localhost] => (item=outputs.conf)
+changed: [localhost] => (item=inputs.conf)
+
+TASK [hardening : Remove the forwarder archive] ********************************
+changed: [localhost]
+
+RUNNING HANDLER [hardening : Restart sshd] *************************************
+changed: [localhost]
+
+RUNNING HANDLER [hardening : Restart auditd] ***********************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=12   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+uid=1001(opsadmin) gid=1001(opsadmin) groups=1001(opsadmin),27(sudo)
+# Managed by Ansible
+PermitRootLogin no
+PasswordAuthentication no
+X11Forwarding no
+MaxAuthTries 3
+/opt/splunkforwarder/bin/splunk
+== seed a failed login and run the saved search ==
+{"text":"Success","code":0}
+host,"failed_logins"
+"10.10.1.10:8088",5
+"jump-vm",1
+
+[stderr]
+Unable to find image 'splunk/splunk:9.3.2' locally
+9.3.2: Pulling from splunk/splunk
+de8d9d75b1c5: Pulling fs layer
+59de139ab4a7: Pulling fs layer
+240852bc4e7c: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+570e3b526dc7: Pulling fs layer
+e1b7b6f16b3d: Pulling fs layer
+d0501d93737f: Pulling fs layer
+dcabfc195708: Pulling fs layer
+a09bb1026942: Pulling fs layer
+74f154f0ed61: Pulling fs layer
+4bd60e134244: Pulling fs layer
+de8d9d75b1c5: Download complete
+4bd60e134244: Download complete
+59de139ab4a7: Download complete
+4f4fb700ef54: Download complete
+dcabfc195708: Download complete
+570e3b526dc7: Download complete
+74f154f0ed61: Download complete
+240852bc4e7c: Download complete
+a09bb1026942: Download complete
+a09bb1026942: Pull complete
+59de139ab4a7: Pull complete
+e1b7b6f16b3d: Download complete
+d0501d93737f: Download complete
+240852bc4e7c: Pull complete
+4bd60e134244: Pull complete
+570e3b526dc7: Pull complete
+4f4fb700ef54: Pull complete
+d0501d93737f: Pull complete
+dcabfc195708: Pull complete
+e1b7b6f16b3d: Pull complete
+de8d9d75b1c5: Pull complete
+74f154f0ed61: Pull complete
+Digest: sha256:5b4bdeb96ccf53f9bb7f9f33529a4cb0b77f5e11946ac4068a617ceea8d9fe4e
+Status: Downloaded newer image for splunk/splunk:9.3.2
+

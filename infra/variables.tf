@@ -35,7 +35,7 @@ variable "aks_vm_size" {
 
 variable "jump_vm_size" {
   type    = string
-  default = "Standard_D2ds_v4"
+  default = "Standard_FX2ms_v2"
 }
 
 variable "admin_ssh_public_key" {

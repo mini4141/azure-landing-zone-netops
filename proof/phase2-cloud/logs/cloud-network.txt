@@ -1,0 +1,28 @@
+== VNets and peerings ==
+Vnet            Space
+--------------  ------------
+vnet-hub-dev    10.10.0.0/16
+vnet-spoke-dev  10.20.0.0/16
+Peering       State
+------------  ---------
+hub-to-spoke  Connected
+Peering       State
+------------  ---------
+spoke-to-hub  Connected
+== NSG rules ==
+nsg-hub-dev
+Rule                         Access    Dport    Src
+---------------------------  --------  -------  ------------
+allow-splunk-hec-from-spoke  Allow     8088     10.20.0.0/16
+deny-ssh-rdp-inbound         Deny               *
+nsg-spoke-dev
+Rule              Access    Dport    Src
+----------------  --------  -------  --------
+allow-http-https  Allow              Internet
+== AKS and VM ==
+Name                               K8s    State
+---------------------------------  -----  ---------
+aks-azure-landing-zone-netops-dev  1.36   Succeeded
+Name         Size
+-----------  -----------------
+vm-jump-dev  Standard_FX2ms_v2
