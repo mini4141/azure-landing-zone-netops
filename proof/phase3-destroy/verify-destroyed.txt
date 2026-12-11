@@ -1,0 +1,9 @@
+OK   resource group rg-azure-landing-zone-netops exists=false
+OK   AKS-managed groups (MC_): none
+OK   tagged resources: none
+OK   AKS clusters: none
+OK   VMs: none
+OK   VNets: none
+OK   container registries: none
+OK   soft-deleted Key Vaults: none
+exit 0

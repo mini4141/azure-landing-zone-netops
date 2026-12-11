@@ -1,0 +1,941 @@
+== remove ArgoCD apps and LoadBalancer services, scale to zero ==
+== empty ACR ==
+== terraform destroy ==
+random_string.suffix: Refreshing state... [id=4csbp]
+random_password.hec_token: Refreshing state... [id=none]
+data.azurerm_client_config.current: Reading...
+azurerm_resource_group.main: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops]
+data.azurerm_client_config.current: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD0wNGIwNzc5NS04ZGRiLTQ2MWEtYmJlZS0wMmY5ZTFiZjdiNDY7b2JqZWN0SWQ9NDI4MTg2NWQtMmViOS00NTg3LTg1YmMtZmUzZmU4ZmE1YTRlO3N1YnNjcmlwdGlvbklkPTQ2YTE4NjEzLTA5YzgtNGMyOC1iMjE1LTk4MDg0ZDM2MjQ5Mjt0ZW5hbnRJZD1hYWRiMTQ2YS1jZWY4LTQ1ZTktYjYxNi04OTRjNGU4YTYzZDg=]
+azurerm_log_analytics_workspace.main: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.OperationalInsights/workspaces/log-azure-landing-zone-netops-dev]
+azurerm_virtual_network.spoke: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev]
+azurerm_private_dns_zone.internal: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal]
+azurerm_key_vault.main: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp]
+azurerm_container_registry.main: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp]
+azurerm_network_security_group.spoke: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev]
+azurerm_network_security_group.hub: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev]
+azurerm_virtual_network.hub: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev]
+azurerm_network_security_rule.spoke_https: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev/securityRules/allow-http-https]
+azurerm_network_security_rule.hub_deny_ssh: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev/securityRules/deny-ssh-rdp-inbound]
+azurerm_network_security_rule.hub_hec_from_spoke: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev/securityRules/allow-splunk-hec-from-spoke]
+azurerm_subnet.jump: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump]
+azurerm_subnet.aks: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks]
+azurerm_virtual_network_peering.spoke_to_hub: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/virtualNetworkPeerings/spoke-to-hub]
+azurerm_virtual_network_peering.hub_to_spoke: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/virtualNetworkPeerings/hub-to-spoke]
+azurerm_subnet_network_security_group_association.spoke: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks]
+azurerm_private_dns_zone_virtual_network_link.hub: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal/virtualNetworkLinks/link-hub]
+azurerm_private_dns_zone_virtual_network_link.spoke: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal/virtualNetworkLinks/link-spoke]
+azurerm_kubernetes_cluster.main: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerService/managedClusters/aks-azure-landing-zone-netops-dev]
+azurerm_subnet_network_security_group_association.hub: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump]
+azurerm_network_interface.jump: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkInterfaces/nic-jump-dev]
+azurerm_linux_virtual_machine.jump: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Compute/virtualMachines/vm-jump-dev]
+azurerm_role_assignment.deployer_kv: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/providers/Microsoft.Authorization/roleAssignments/85649ee6-42f2-2164-a14c-66a886529baf]
+azurerm_role_assignment.jump_kv: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/providers/Microsoft.Authorization/roleAssignments/ba824e73-3ff8-82d1-97f4-a7d51a4d0418]
+azurerm_role_assignment.aks_acr_pull: Refreshing state... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp/providers/Microsoft.Authorization/roleAssignments/11fc47e9-d509-aedf-0e88-64cb743674db]
+azurerm_key_vault_secret.hec_token: Refreshing state... [id=https://kv-lznetops-4csbp.vault.azure.net/secrets/splunk-hec-token/e99b2dc406994b08a8115dc7e48437fb]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # azurerm_container_registry.main will be destroyed
+  - resource "azurerm_container_registry" "main" {
+      - admin_enabled                                = false -> null
+      - anonymous_pull_enabled                       = false -> null
+      - azuread_authentication_as_arm_policy_enabled = true -> null
+      - data_endpoint_enabled                        = false -> null
+      - data_endpoint_host_names                     = [] -> null
+      - encryption                                   = [] -> null
+      - export_policy_enabled                        = true -> null
+      - id                                           = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp" -> null
+      - location                                     = "southeastasia" -> null
+      - login_server                                 = "acrlznetops4csbp.azurecr.io" -> null
+      - name                                         = "acrlznetops4csbp" -> null
+      - network_rule_bypass_for_tasks_enabled        = false -> null
+      - network_rule_bypass_option                   = "AzureServices" -> null
+      - network_rule_set                             = [] -> null
+      - public_network_access_enabled                = true -> null
+      - quarantine_policy_enabled                    = false -> null
+      - resource_group_name                          = "rg-azure-landing-zone-netops" -> null
+      - retention_policy_in_days                     = 0 -> null
+      - role_assignment_mode                         = "LegacyRegistryPermissions" -> null
+      - sku                                          = "Basic" -> null
+      - tags                                         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+      - trust_policy_enabled                         = false -> null
+      - zone_redundancy_enabled                      = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_key_vault.main will be destroyed
+  - resource "azurerm_key_vault" "main" {
+      - access_policy                   = [] -> null
+      - enable_rbac_authorization       = true -> null
+      - enabled_for_deployment          = false -> null
+      - enabled_for_disk_encryption     = false -> null
+      - enabled_for_template_deployment = false -> null
+      - id                              = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp" -> null
+      - location                        = "southeastasia" -> null
+      - name                            = "kv-lznetops-4csbp" -> null
+      - public_network_access_enabled   = true -> null
+      - purge_protection_enabled        = false -> null
+      - rbac_authorization_enabled      = true -> null
+      - resource_group_name             = "rg-azure-landing-zone-netops" -> null
+      - sku_name                        = "standard" -> null
+      - soft_delete_retention_days      = 7 -> null
+      - tags                            = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+      - tenant_id                       = "aadb146a-cef8-45e9-b616-894c4e8a63d8" -> null
+      - vault_uri                       = "https://kv-lznetops-4csbp.vault.azure.net/" -> null
+
+      - network_acls {
+          - bypass                     = "AzureServices" -> null
+          - default_action             = "Allow" -> null
+          - ip_rules                   = [] -> null
+          - virtual_network_subnet_ids = [] -> null
+        }
+    }
+
+  # azurerm_key_vault_secret.hec_token will be destroyed
+  - resource "azurerm_key_vault_secret" "hec_token" {
+      - id                      = "https://kv-lznetops-4csbp.vault.azure.net/secrets/splunk-hec-token/e99b2dc406994b08a8115dc7e48437fb" -> null
+      - key_vault_id            = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp" -> null
+      - name                    = "splunk-hec-token" -> null
+      - resource_id             = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/secrets/splunk-hec-token/versions/e99b2dc406994b08a8115dc7e48437fb" -> null
+      - resource_versionless_id = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/secrets/splunk-hec-token" -> null
+      - tags                    = {} -> null
+      - value                   = (sensitive value) -> null
+      - value_wo                = (write-only attribute) -> null
+      - value_wo_version        = 0 -> null
+      - version                 = "e99b2dc406994b08a8115dc7e48437fb" -> null
+      - versionless_id          = "https://kv-lznetops-4csbp.vault.azure.net/secrets/splunk-hec-token" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # azurerm_kubernetes_cluster.main will be destroyed
+  - resource "azurerm_kubernetes_cluster" "main" {
+      - ai_toolchain_operator_enabled       = false -> null
+      - azure_policy_enabled                = false -> null
+      - cost_analysis_enabled               = false -> null
+      - current_kubernetes_version          = "1.36.6" -> null
+      - custom_ca_trust_certificates_base64 = [] -> null
+      - dns_prefix                          = "lznetopsdev" -> null
+      - fqdn                                = "lznetopsdev-59a79csa.hcp.southeastasia.azmk8s.io" -> null
+      - http_application_routing_enabled    = false -> null
+      - id                                  = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerService/managedClusters/aks-azure-landing-zone-netops-dev" -> null
+      - kube_admin_config                   = (sensitive value) -> null
+      - kube_config                         = (sensitive value) -> null
+      - kube_config_raw                     = (sensitive value) -> null
+      - kubernetes_version                  = "1.36" -> null
+      - local_account_disabled              = false -> null
+      - location                            = "southeastasia" -> null
+      - name                                = "aks-azure-landing-zone-netops-dev" -> null
+      - node_os_upgrade_channel             = "NodeImage" -> null
+      - node_resource_group                 = "MC_rg-azure-landing-zone-netops_aks-azure-landing-zone-netops-dev_southeastasia" -> null
+      - node_resource_group_id              = "/subscriptions/<subscription>/resourceGroups/MC_rg-azure-landing-zone-netops_aks-azure-landing-zone-netops-dev_southeastasia" -> null
+      - oidc_issuer_enabled                 = true -> null
+      - oidc_issuer_url                     = "https://southeastasia.oic.prod-aks.azure.com/aadb146a-cef8-45e9-b616-894c4e8a63d8/42d8b2c5-cdab-4cd5-b38d-c16618a5542c/" -> null
+      - open_service_mesh_enabled           = false -> null
+      - portal_fqdn                         = "lznetopsdev-59a79csa.portal.hcp.southeastasia.azmk8s.io" -> null
+      - private_cluster_enabled             = false -> null
+      - private_cluster_public_fqdn_enabled = false -> null
+      - resource_group_name                 = "rg-azure-landing-zone-netops" -> null
+      - role_based_access_control_enabled   = true -> null
+      - run_command_enabled                 = true -> null
+      - sku_tier                            = "Free" -> null
+      - support_plan                        = "KubernetesOfficial" -> null
+      - tags                                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+      - workload_identity_enabled           = false -> null
+        # (8 unchanged attributes hidden)
+
+      - bootstrap_profile {
+          - artifact_source       = "Direct" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - default_node_pool {
+          - auto_scaling_enabled          = false -> null
+          - fips_enabled                  = false -> null
+          - host_encryption_enabled       = false -> null
+          - kubelet_disk_type             = "OS" -> null
+          - max_count                     = 0 -> null
+          - max_pods                      = 30 -> null
+          - min_count                     = 0 -> null
+          - name                          = "system" -> null
+          - node_count                    = 1 -> null
+          - node_labels                   = {} -> null
+          - node_public_ip_enabled        = false -> null
+          - only_critical_addons_enabled  = false -> null
+          - orchestrator_version          = "1.36" -> null
+          - os_disk_size_gb               = 128 -> null
+          - os_disk_type                  = "Managed" -> null
+          - os_sku                        = "Ubuntu" -> null
+          - scale_down_mode               = "Delete" -> null
+          - tags                          = {} -> null
+          - type                          = "VirtualMachineScaleSets" -> null
+          - ultra_ssd_enabled             = false -> null
+          - vm_size                       = "Standard_FX2ms_v2" -> null
+          - vnet_subnet_id                = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks" -> null
+          - zones                         = [] -> null
+            # (10 unchanged attributes hidden)
+
+          - upgrade_settings {
+              - drain_timeout_in_minutes      = 0 -> null
+              - max_surge                     = "10%" -> null
+              - node_soak_duration_in_minutes = 0 -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - identity {
+          - identity_ids = [] -> null
+          - principal_id = "d7ec3144-d367-4f44-bfd2-4d4d33bd1a9d" -> null
+          - tenant_id    = "aadb146a-cef8-45e9-b616-894c4e8a63d8" -> null
+          - type         = "SystemAssigned" -> null
+        }
+
+      - kubelet_identity {
+          - client_id                 = "2f2b922b-20ac-446d-b5f6-688c33fb1eb5" -> null
+          - object_id                 = "594aae9d-cd4c-45f8-a58a-694dedf60915" -> null
+          - user_assigned_identity_id = "/subscriptions/<subscription>/resourceGroups/MC_rg-azure-landing-zone-netops_aks-azure-landing-zone-netops-dev_southeastasia/providers/Microsoft.ManagedIdentity/userAssignedIdentities/aks-azure-landing-zone-netops-dev-agentpool" -> null
+        }
+
+      - network_profile {
+          - dns_service_ip      = "10.100.0.10" -> null
+          - ip_versions         = [
+              - "IPv4",
+            ] -> null
+          - load_balancer_sku   = "standard" -> null
+          - network_data_plane  = "azure" -> null
+          - network_plugin      = "azure" -> null
+          - outbound_type       = "loadBalancer" -> null
+          - pod_cidrs           = [] -> null
+          - service_cidr        = "10.100.0.0/16" -> null
+          - service_cidrs       = [
+              - "10.100.0.0/16",
+            ] -> null
+            # (4 unchanged attributes hidden)
+
+          - load_balancer_profile {
+              - backend_pool_type           = "NodeIPConfiguration" -> null
+              - effective_outbound_ips      = [
+                  - "/subscriptions/<subscription>/resourceGroups/MC_rg-azure-landing-zone-netops_aks-azure-landing-zone-netops-dev_southeastasia/providers/Microsoft.Network/publicIPAddresses/09f1bcbb-93fe-45a0-91fd-6aa14f707d63",
+                ] -> null
+              - idle_timeout_in_minutes     = 0 -> null
+              - managed_outbound_ip_count   = 1 -> null
+              - managed_outbound_ipv6_count = 0 -> null
+              - outbound_ip_address_ids     = [] -> null
+              - outbound_ip_prefix_ids      = [] -> null
+              - outbound_ports_allocated    = 0 -> null
+            }
+        }
+
+      - node_provisioning_profile {
+          - mode               = "Manual" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - oms_agent {
+          - log_analytics_workspace_id      = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.OperationalInsights/workspaces/log-azure-landing-zone-netops-dev" -> null
+          - msi_auth_for_monitoring_enabled = false -> null
+          - oms_agent_identity              = [
+              - {
+                  - client_id                 = "286e9ee5-471c-4ea4-96f4-f327845234a4"
+                  - object_id                 = "8c1645b6-69c9-4131-8dda-dd8556594647"
+                  - user_assigned_identity_id = "/subscriptions/<subscription>/resourcegroups/MC_rg-azure-landing-zone-netops_aks-azure-landing-zone-netops-dev_southeastasia/providers/Microsoft.ManagedIdentity/userAssignedIdentities/omsagent-aks-azure-landing-zone-netops-dev"
+                },
+            ] -> null
+        }
+
+      - windows_profile {
+          - admin_username = "azureuser" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # azurerm_linux_virtual_machine.jump will be destroyed
+  - resource "azurerm_linux_virtual_machine" "jump" {
+      - admin_username                                         = "lzadmin" -> null
+      - allow_extension_operations                             = true -> null
+      - bypass_platform_safety_checks_on_user_schedule_enabled = false -> null
+      - computer_name                                          = "vm-jump-dev" -> null
+      - custom_data                                            = (sensitive value) -> null
+      - disable_password_authentication                        = true -> null
+      - disk_controller_type                                   = "NVMe" -> null
+      - encryption_at_host_enabled                             = false -> null
+      - extensions_time_budget                                 = "PT1H30M" -> null
+      - id                                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Compute/virtualMachines/vm-jump-dev" -> null
+      - location                                               = "southeastasia" -> null
+      - max_bid_price                                          = -1 -> null
+      - name                                                   = "vm-jump-dev" -> null
+      - network_interface_ids                                  = [
+          - "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkInterfaces/nic-jump-dev",
+        ] -> null
+      - os_managed_disk_id                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Compute/disks/vm-jump-dev_OsDisk_1_6b4505de03154175b2ceb1bb56c5b9c8" -> null
+      - patch_assessment_mode                                  = "ImageDefault" -> null
+      - patch_mode                                             = "ImageDefault" -> null
+      - platform_fault_domain                                  = -1 -> null
+      - priority                                               = "Regular" -> null
+      - private_ip_address                                     = "10.10.1.10" -> null
+      - private_ip_addresses                                   = [
+          - "10.10.1.10",
+        ] -> null
+      - provision_vm_agent                                     = true -> null
+      - public_ip_addresses                                    = [] -> null
+      - resource_group_name                                    = "rg-azure-landing-zone-netops" -> null
+      - secure_boot_enabled                                    = false -> null
+      - size                                                   = "Standard_FX2ms_v2" -> null
+      - tags                                                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+      - virtual_machine_id                                     = "15e8fd15-dcaf-49f6-aa5c-4346dcc382a6" -> null
+      - vm_agent_platform_updates_enabled                      = true -> null
+      - vtpm_enabled                                           = false -> null
+        # (14 unchanged attributes hidden)
+
+      - admin_ssh_key {
+          - public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEYWiBfVvmWZugLpg2KHWqgfLQrcqh8VNKpvzVVR197o ThinkPad@DESKTOP-LSTSC86" -> null
+          - username   = "lzadmin" -> null
+        }
+
+      - identity {
+          - identity_ids = [] -> null
+          - principal_id = "444a0b75-525c-4423-8537-5f110bdd6caf" -> null
+          - tenant_id    = "aadb146a-cef8-45e9-b616-894c4e8a63d8" -> null
+          - type         = "SystemAssigned" -> null
+        }
+
+      - os_disk {
+          - caching                          = "ReadWrite" -> null
+          - disk_size_gb                     = 30 -> null
+          - id                               = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Compute/disks/vm-jump-dev_OsDisk_1_6b4505de03154175b2ceb1bb56c5b9c8" -> null
+          - name                             = "vm-jump-dev_OsDisk_1_6b4505de03154175b2ceb1bb56c5b9c8" -> null
+          - storage_account_type             = "Standard_LRS" -> null
+          - write_accelerator_enabled        = false -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - source_image_reference {
+          - offer     = "ubuntu-24_04-lts" -> null
+          - publisher = "Canonical" -> null
+          - sku       = "server" -> null
+          - version   = "latest" -> null
+        }
+    }
+
+  # azurerm_log_analytics_workspace.main will be destroyed
+  - resource "azurerm_log_analytics_workspace" "main" {
+      - allow_resource_only_permissions         = true -> null
+      - cmk_for_query_forced                    = false -> null
+      - daily_quota_gb                          = -1 -> null
+      - id                                      = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.OperationalInsights/workspaces/log-azure-landing-zone-netops-dev" -> null
+      - immediate_data_purge_on_30_days_enabled = false -> null
+      - internet_ingestion_enabled              = true -> null
+      - internet_query_enabled                  = true -> null
+      - local_authentication_disabled           = false -> null
+      - local_authentication_enabled            = true -> null
+      - location                                = "southeastasia" -> null
+      - name                                    = "log-azure-landing-zone-netops-dev" -> null
+      - primary_shared_key                      = (sensitive value) -> null
+      - resource_group_name                     = "rg-azure-landing-zone-netops" -> null
+      - retention_in_days                       = 30 -> null
+      - secondary_shared_key                    = (sensitive value) -> null
+      - sku                                     = "PerGB2018" -> null
+      - tags                                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+      - workspace_id                            = "2dacde33-910a-4696-bb12-204663b91d8f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_network_interface.jump will be destroyed
+  - resource "azurerm_network_interface" "jump" {
+      - accelerated_networking_enabled = false -> null
+      - applied_dns_servers            = [] -> null
+      - dns_servers                    = [] -> null
+      - id                             = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkInterfaces/nic-jump-dev" -> null
+      - internal_domain_name_suffix    = "v0cny3eblu1udm2z1s23v0sspf.ix.internal.cloudapp.net" -> null
+      - ip_forwarding_enabled          = false -> null
+      - location                       = "southeastasia" -> null
+      - mac_address                    = "00-0D-3A-A2-8D-F1" -> null
+      - name                           = "nic-jump-dev" -> null
+      - private_ip_address             = "10.10.1.10" -> null
+      - private_ip_addresses           = [
+          - "10.10.1.10",
+        ] -> null
+      - resource_group_name            = "rg-azure-landing-zone-netops" -> null
+      - tags                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+      - virtual_machine_id             = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Compute/virtualMachines/vm-jump-dev" -> null
+        # (4 unchanged attributes hidden)
+
+      - ip_configuration {
+          - name                                               = "internal" -> null
+          - primary                                            = true -> null
+          - private_ip_address                                 = "10.10.1.10" -> null
+          - private_ip_address_allocation                      = "Static" -> null
+          - private_ip_address_version                         = "IPv4" -> null
+          - subnet_id                                          = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # azurerm_network_security_group.hub will be destroyed
+  - resource "azurerm_network_security_group" "hub" {
+      - id                  = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev" -> null
+      - location            = "southeastasia" -> null
+      - name                = "nsg-hub-dev" -> null
+      - resource_group_name = "rg-azure-landing-zone-netops" -> null
+      - security_rule       = [
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "*"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "8088"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "allow-splunk-hec-from-spoke"
+              - priority                                   = 100
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "10.20.0.0/16"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Deny"
+              - destination_address_prefix                 = "*"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_ranges                    = [
+                  - "22",
+                  - "3389",
+                ]
+              - direction                                  = "Inbound"
+              - name                                       = "deny-ssh-rdp-inbound"
+              - priority                                   = 200
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "*"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+    }
+
+  # azurerm_network_security_group.spoke will be destroyed
+  - resource "azurerm_network_security_group" "spoke" {
+      - id                  = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev" -> null
+      - location            = "southeastasia" -> null
+      - name                = "nsg-spoke-dev" -> null
+      - resource_group_name = "rg-azure-landing-zone-netops" -> null
+      - security_rule       = [
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "*"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_ranges                    = [
+                  - "443",
+                  - "80",
+                ]
+              - direction                                  = "Inbound"
+              - name                                       = "allow-http-https"
+              - priority                                   = 100
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "Internet"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+    }
+
+  # azurerm_network_security_rule.hub_deny_ssh will be destroyed
+  - resource "azurerm_network_security_rule" "hub_deny_ssh" {
+      - access                                     = "Deny" -> null
+      - destination_address_prefix                 = "*" -> null
+      - destination_address_prefixes               = [] -> null
+      - destination_application_security_group_ids = [] -> null
+      - destination_port_ranges                    = [
+          - "22",
+          - "3389",
+        ] -> null
+      - direction                                  = "Inbound" -> null
+      - id                                         = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev/securityRules/deny-ssh-rdp-inbound" -> null
+      - name                                       = "deny-ssh-rdp-inbound" -> null
+      - network_security_group_name                = "nsg-hub-dev" -> null
+      - priority                                   = 200 -> null
+      - protocol                                   = "Tcp" -> null
+      - resource_group_name                        = "rg-azure-landing-zone-netops" -> null
+      - source_address_prefix                      = "*" -> null
+      - source_address_prefixes                    = [] -> null
+      - source_application_security_group_ids      = [] -> null
+      - source_port_range                          = "*" -> null
+      - source_port_ranges                         = [] -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_network_security_rule.hub_hec_from_spoke will be destroyed
+  - resource "azurerm_network_security_rule" "hub_hec_from_spoke" {
+      - access                                     = "Allow" -> null
+      - destination_address_prefix                 = "*" -> null
+      - destination_address_prefixes               = [] -> null
+      - destination_application_security_group_ids = [] -> null
+      - destination_port_range                     = "8088" -> null
+      - destination_port_ranges                    = [] -> null
+      - direction                                  = "Inbound" -> null
+      - id                                         = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev/securityRules/allow-splunk-hec-from-spoke" -> null
+      - name                                       = "allow-splunk-hec-from-spoke" -> null
+      - network_security_group_name                = "nsg-hub-dev" -> null
+      - priority                                   = 100 -> null
+      - protocol                                   = "Tcp" -> null
+      - resource_group_name                        = "rg-azure-landing-zone-netops" -> null
+      - source_address_prefix                      = "10.20.0.0/16" -> null
+      - source_address_prefixes                    = [] -> null
+      - source_application_security_group_ids      = [] -> null
+      - source_port_range                          = "*" -> null
+      - source_port_ranges                         = [] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_network_security_rule.spoke_https will be destroyed
+  - resource "azurerm_network_security_rule" "spoke_https" {
+      - access                                     = "Allow" -> null
+      - destination_address_prefix                 = "*" -> null
+      - destination_address_prefixes               = [] -> null
+      - destination_application_security_group_ids = [] -> null
+      - destination_port_ranges                    = [
+          - "443",
+          - "80",
+        ] -> null
+      - direction                                  = "Inbound" -> null
+      - id                                         = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev/securityRules/allow-http-https" -> null
+      - name                                       = "allow-http-https" -> null
+      - network_security_group_name                = "nsg-spoke-dev" -> null
+      - priority                                   = 100 -> null
+      - protocol                                   = "Tcp" -> null
+      - resource_group_name                        = "rg-azure-landing-zone-netops" -> null
+      - source_address_prefix                      = "Internet" -> null
+      - source_address_prefixes                    = [] -> null
+      - source_application_security_group_ids      = [] -> null
+      - source_port_range                          = "*" -> null
+      - source_port_ranges                         = [] -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_private_dns_zone.internal will be destroyed
+  - resource "azurerm_private_dns_zone" "internal" {
+      - id                                                    = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal" -> null
+      - max_number_of_record_sets                             = 25000 -> null
+      - max_number_of_virtual_network_links                   = 1000 -> null
+      - max_number_of_virtual_network_links_with_registration = 100 -> null
+      - name                                                  = "lz.internal" -> null
+      - number_of_record_sets                                 = 1 -> null
+      - resource_group_name                                   = "rg-azure-landing-zone-netops" -> null
+      - tags                                                  = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+
+      - soa_record {
+          - email         = "azureprivatedns-host.microsoft.com" -> null
+          - expire_time   = 2419200 -> null
+          - fqdn          = "lz.internal." -> null
+          - host_name     = "azureprivatedns.net" -> null
+          - minimum_ttl   = 10 -> null
+          - refresh_time  = 3600 -> null
+          - retry_time    = 300 -> null
+          - serial_number = 1 -> null
+          - tags          = {} -> null
+          - ttl           = 3600 -> null
+        }
+    }
+
+  # azurerm_private_dns_zone_virtual_network_link.hub will be destroyed
+  - resource "azurerm_private_dns_zone_virtual_network_link" "hub" {
+      - id                    = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal/virtualNetworkLinks/link-hub" -> null
+      - name                  = "link-hub" -> null
+      - private_dns_zone_name = "lz.internal" -> null
+      - registration_enabled  = false -> null
+      - resource_group_name   = "rg-azure-landing-zone-netops" -> null
+      - tags                  = {} -> null
+      - virtual_network_id    = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_private_dns_zone_virtual_network_link.spoke will be destroyed
+  - resource "azurerm_private_dns_zone_virtual_network_link" "spoke" {
+      - id                    = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal/virtualNetworkLinks/link-spoke" -> null
+      - name                  = "link-spoke" -> null
+      - private_dns_zone_name = "lz.internal" -> null
+      - registration_enabled  = false -> null
+      - resource_group_name   = "rg-azure-landing-zone-netops" -> null
+      - tags                  = {} -> null
+      - virtual_network_id    = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_resource_group.main will be destroyed
+  - resource "azurerm_resource_group" "main" {
+      - id         = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops" -> null
+      - location   = "southeastasia" -> null
+      - name       = "rg-azure-landing-zone-netops" -> null
+      - tags       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_role_assignment.aks_acr_pull will be destroyed
+  - resource "azurerm_role_assignment" "aks_acr_pull" {
+      - id                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp/providers/Microsoft.Authorization/roleAssignments/11fc47e9-d509-aedf-0e88-64cb743674db" -> null
+      - name                                   = "11fc47e9-d509-aedf-0e88-64cb743674db" -> null
+      - principal_id                           = "594aae9d-cd4c-45f8-a58a-694dedf60915" -> null
+      - principal_type                         = "ServicePrincipal" -> null
+      - role_definition_id                     = "/subscriptions/<subscription>/providers/Microsoft.Authorization/roleDefinitions/7f951dda-4ed3-4680-a7ca-43fe172d538d" -> null
+      - role_definition_name                   = "AcrPull" -> null
+      - scope                                  = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp" -> null
+      - skip_service_principal_aad_check       = true -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # azurerm_role_assignment.deployer_kv will be destroyed
+  - resource "azurerm_role_assignment" "deployer_kv" {
+      - id                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/providers/Microsoft.Authorization/roleAssignments/85649ee6-42f2-2164-a14c-66a886529baf" -> null
+      - name                                   = "85649ee6-42f2-2164-a14c-66a886529baf" -> null
+      - principal_id                           = "4281865d-2eb9-4587-85bc-fe3fe8fa5a4e" -> null
+      - principal_type                         = "User" -> null
+      - role_definition_id                     = "/subscriptions/<subscription>/providers/Microsoft.Authorization/roleDefinitions/b86a8fe4-44ce-4948-aee5-eccb2c155cd7" -> null
+      - role_definition_name                   = "Key Vault Secrets Officer" -> null
+      - scope                                  = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # azurerm_role_assignment.jump_kv will be destroyed
+  - resource "azurerm_role_assignment" "jump_kv" {
+      - id                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/providers/Microsoft.Authorization/roleAssignments/ba824e73-3ff8-82d1-97f4-a7d51a4d0418" -> null
+      - name                                   = "ba824e73-3ff8-82d1-97f4-a7d51a4d0418" -> null
+      - principal_id                           = "444a0b75-525c-4423-8537-5f110bdd6caf" -> null
+      - principal_type                         = "ServicePrincipal" -> null
+      - role_definition_id                     = "/subscriptions/<subscription>/providers/Microsoft.Authorization/roleDefinitions/4633458b-17de-408a-b874-0445c86b69e6" -> null
+      - role_definition_name                   = "Key Vault Secrets User" -> null
+      - scope                                  = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # azurerm_subnet.aks will be destroyed
+  - resource "azurerm_subnet" "aks" {
+      - address_prefixes                              = [
+          - "10.20.1.0/24",
+        ] -> null
+      - default_outbound_access_enabled               = true -> null
+      - id                                            = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks" -> null
+      - name                                          = "snet-aks" -> null
+      - private_endpoint_network_policies             = "Disabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-azure-landing-zone-netops" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "vnet-spoke-dev" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_subnet.jump will be destroyed
+  - resource "azurerm_subnet" "jump" {
+      - address_prefixes                              = [
+          - "10.10.1.0/24",
+        ] -> null
+      - default_outbound_access_enabled               = true -> null
+      - id                                            = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump" -> null
+      - name                                          = "snet-jump" -> null
+      - private_endpoint_network_policies             = "Disabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-azure-landing-zone-netops" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "vnet-hub-dev" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_subnet_network_security_group_association.hub will be destroyed
+  - resource "azurerm_subnet_network_security_group_association" "hub" {
+      - id                        = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump" -> null
+      - network_security_group_id = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev" -> null
+      - subnet_id                 = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump" -> null
+    }
+
+  # azurerm_subnet_network_security_group_association.spoke will be destroyed
+  - resource "azurerm_subnet_network_security_group_association" "spoke" {
+      - id                        = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks" -> null
+      - network_security_group_id = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev" -> null
+      - subnet_id                 = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks" -> null
+    }
+
+  # azurerm_virtual_network.hub will be destroyed
+  - resource "azurerm_virtual_network" "hub" {
+      - address_space                  = [
+          - "10.10.0.0/16",
+        ] -> null
+      - dns_servers                    = [] -> null
+      - flow_timeout_in_minutes        = 0 -> null
+      - guid                           = "74dc84ae-5d81-4137-b399-dcb9daea527d" -> null
+      - id                             = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev" -> null
+      - location                       = "southeastasia" -> null
+      - name                           = "vnet-hub-dev" -> null
+      - private_endpoint_vnet_policies = "Disabled" -> null
+      - resource_group_name            = "rg-azure-landing-zone-netops" -> null
+      - subnet                         = [
+          - {
+              - address_prefixes                              = [
+                  - "10.10.1.0/24",
+                ]
+              - default_outbound_access_enabled               = true
+              - delegation                                    = []
+              - id                                            = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump"
+              - name                                          = "snet-jump"
+              - private_endpoint_network_policies             = "Disabled"
+              - private_link_service_network_policies_enabled = true
+              - security_group                                = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev"
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - tags                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_virtual_network.spoke will be destroyed
+  - resource "azurerm_virtual_network" "spoke" {
+      - address_space                  = [
+          - "10.20.0.0/16",
+        ] -> null
+      - dns_servers                    = [] -> null
+      - flow_timeout_in_minutes        = 0 -> null
+      - guid                           = "7c62e4d0-9265-4307-8a5c-305886794994" -> null
+      - id                             = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev" -> null
+      - location                       = "southeastasia" -> null
+      - name                           = "vnet-spoke-dev" -> null
+      - private_endpoint_vnet_policies = "Disabled" -> null
+      - resource_group_name            = "rg-azure-landing-zone-netops" -> null
+      - subnet                         = [
+          - {
+              - address_prefixes                              = [
+                  - "10.20.1.0/24",
+                ]
+              - default_outbound_access_enabled               = true
+              - delegation                                    = []
+              - id                                            = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks"
+              - name                                          = "snet-aks"
+              - private_endpoint_network_policies             = "Disabled"
+              - private_link_service_network_policies_enabled = true
+              - security_group                                = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev"
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - tags                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "azure-landing-zone-netops"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # azurerm_virtual_network_peering.hub_to_spoke will be destroyed
+  - resource "azurerm_virtual_network_peering" "hub_to_spoke" {
+      - allow_forwarded_traffic                = false -> null
+      - allow_gateway_transit                  = false -> null
+      - allow_virtual_network_access           = true -> null
+      - id                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/virtualNetworkPeerings/hub-to-spoke" -> null
+      - local_subnet_names                     = [] -> null
+      - name                                   = "hub-to-spoke" -> null
+      - only_ipv6_peering_enabled              = false -> null
+      - peer_complete_virtual_networks_enabled = true -> null
+      - remote_subnet_names                    = [] -> null
+      - remote_virtual_network_id              = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev" -> null
+      - resource_group_name                    = "rg-azure-landing-zone-netops" -> null
+      - use_remote_gateways                    = false -> null
+      - virtual_network_name                   = "vnet-hub-dev" -> null
+    }
+
+  # azurerm_virtual_network_peering.spoke_to_hub will be destroyed
+  - resource "azurerm_virtual_network_peering" "spoke_to_hub" {
+      - allow_forwarded_traffic                = false -> null
+      - allow_gateway_transit                  = false -> null
+      - allow_virtual_network_access           = true -> null
+      - id                                     = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/virtualNetworkPeerings/spoke-to-hub" -> null
+      - local_subnet_names                     = [] -> null
+      - name                                   = "spoke-to-hub" -> null
+      - only_ipv6_peering_enabled              = false -> null
+      - peer_complete_virtual_networks_enabled = true -> null
+      - remote_subnet_names                    = [] -> null
+      - remote_virtual_network_id              = "/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev" -> null
+      - resource_group_name                    = "rg-azure-landing-zone-netops" -> null
+      - use_remote_gateways                    = false -> null
+      - virtual_network_name                   = "vnet-spoke-dev" -> null
+    }
+
+  # random_password.hec_token will be destroyed
+  - resource "random_password" "hec_token" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_string.suffix will be destroyed
+  - resource "random_string" "suffix" {
+      - id          = "4csbp" -> null
+      - length      = 5 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = "4csbp" -> null
+      - special     = false -> null
+      - upper       = false -> null
+    }
+
+Plan: 0 to add, 0 to change, 29 to destroy.
+
+Changes to Outputs:
+  - acr_name                = "acrlznetops4csbp" -> null
+  - aks_name                = "aks-azure-landing-zone-netops-dev" -> null
+  - hec_secret_name         = "splunk-hec-token" -> null
+  - jump_private_ip         = "10.10.1.10" -> null
+  - jump_vm_name            = "vm-jump-dev" -> null
+  - key_vault_name          = "kv-lznetops-4csbp" -> null
+  - log_analytics_workspace = "log-azure-landing-zone-netops-dev" -> null
+  - resource_group          = "rg-azure-landing-zone-netops" -> null
+azurerm_subnet_network_security_group_association.hub: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump]
+azurerm_private_dns_zone_virtual_network_link.hub: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal/virtualNetworkLinks/link-hub]
+azurerm_virtual_network_peering.spoke_to_hub: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/virtualNetworkPeerings/spoke-to-hub]
+azurerm_private_dns_zone_virtual_network_link.spoke: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal/virtualNetworkLinks/link-spoke]
+azurerm_role_assignment.jump_kv: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/providers/Microsoft.Authorization/roleAssignments/ba824e73-3ff8-82d1-97f4-a7d51a4d0418]
+azurerm_network_security_rule.hub_hec_from_spoke: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev/securityRules/allow-splunk-hec-from-spoke]
+azurerm_network_security_rule.spoke_https: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev/securityRules/allow-http-https]
+azurerm_network_security_rule.hub_deny_ssh: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev/securityRules/deny-ssh-rdp-inbound]
+azurerm_role_assignment.aks_acr_pull: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp/providers/Microsoft.Authorization/roleAssignments/11fc47e9-d509-aedf-0e88-64cb743674db]
+azurerm_virtual_network_peering.hub_to_spoke: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/virtualNetworkPeerings/hub-to-spoke]
+azurerm_role_assignment.aks_acr_pull: Destruction complete after 3s
+azurerm_subnet_network_security_group_association.spoke: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks]
+azurerm_role_assignment.jump_kv: Destruction complete after 3s
+azurerm_key_vault_secret.hec_token: Destroying... [id=https://kv-lznetops-4csbp.vault.azure.net/secrets/splunk-hec-token/e99b2dc406994b08a8115dc7e48437fb]
+azurerm_subnet_network_security_group_association.hub: Destruction complete after 4s
+azurerm_kubernetes_cluster.main: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerService/managedClusters/aks-azure-landing-zone-netops-dev]
+azurerm_subnet_network_security_group_association.spoke: Destruction complete after 5s
+azurerm_container_registry.main: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.ContainerRegistry/registries/acrlznetops4csbp]
+azurerm_virtual_network_peering.spoke_to_hub: Destruction complete after 11s
+azurerm_network_security_rule.hub_deny_ssh: Destruction complete after 11s
+azurerm_linux_virtual_machine.jump: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Compute/virtualMachines/vm-jump-dev]
+azurerm_network_security_rule.spoke_https: Destruction complete after 11s
+azurerm_network_security_group.spoke: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-spoke-dev]
+azurerm_network_security_rule.hub_hec_from_spoke: Destruction complete after 11s
+azurerm_network_security_group.hub: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkSecurityGroups/nsg-hub-dev]
+azurerm_container_registry.main: Destruction complete after 11s
+azurerm_virtual_network_peering.hub_to_spoke: Destruction complete after 21s
+azurerm_network_security_group.hub: Destruction complete after 11s
+azurerm_network_security_group.spoke: Destruction complete after 11s
+azurerm_key_vault_secret.hec_token: Destruction complete after 25s
+azurerm_role_assignment.deployer_kv: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp/providers/Microsoft.Authorization/roleAssignments/85649ee6-42f2-2164-a14c-66a886529baf]
+random_password.hec_token: Destroying... [id=none]
+random_password.hec_token: Destruction complete after 0s
+azurerm_role_assignment.deployer_kv: Destruction complete after 3s
+azurerm_key_vault.main: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.KeyVault/vaults/kv-lznetops-4csbp]
+azurerm_key_vault.main: Destruction complete after 9s
+random_string.suffix: Destroying... [id=4csbp]
+random_string.suffix: Destruction complete after 0s
+azurerm_linux_virtual_machine.jump: Destruction complete after 32s
+azurerm_network_interface.jump: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/networkInterfaces/nic-jump-dev]
+azurerm_network_interface.jump: Destruction complete after 10s
+azurerm_subnet.jump: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev/subnets/snet-jump]
+azurerm_subnet.jump: Destruction complete after 11s
+azurerm_private_dns_zone_virtual_network_link.hub: Destruction complete after 2m36s
+azurerm_virtual_network.hub: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev]
+azurerm_private_dns_zone_virtual_network_link.spoke: Destruction complete after 2m36s
+azurerm_private_dns_zone.internal: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/privateDnsZones/lz.internal]
+azurerm_virtual_network.hub: Destruction complete after 10s
+azurerm_private_dns_zone.internal: Destruction complete after 22s
+azurerm_kubernetes_cluster.main: Destruction complete after 4m11s
+azurerm_subnet.aks: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev/subnets/snet-aks]
+azurerm_log_analytics_workspace.main: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.OperationalInsights/workspaces/log-azure-landing-zone-netops-dev]
+azurerm_subnet.aks: Destruction complete after 11s
+azurerm_virtual_network.spoke: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops/providers/Microsoft.Network/virtualNetworks/vnet-spoke-dev]
+azurerm_log_analytics_workspace.main: Destruction complete after 11s
+azurerm_virtual_network.spoke: Destruction complete after 10s
+azurerm_resource_group.main: Destroying... [id=/subscriptions/<subscription>/resourceGroups/rg-azure-landing-zone-netops]
+azurerm_resource_group.main: Destruction complete after 1m3s
+
+Destroy complete! Resources: 29 destroyed.
+== make sure the group is gone ==
+== purge soft-deleted Key Vaults of this project ==
+destroy finished 2026-12-11T14:56:25Z
